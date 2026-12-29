@@ -1,4 +1,4 @@
-import { useContext, useEffect, useReducer } from "react";
+import { useContext, useEffect, useReducer, useRef } from "react";
 import {
     BOTTOM,
     CURRENT,
@@ -32,7 +32,7 @@ import {
 } from "../../utils";
 import CustomInput from "../core/CustomInput";
 import CustomRadioButtons from "../core/CustomRadioButtons";
-import { View } from "react-native";
+import { TextInput, View } from "react-native";
 import CustomButton from "../core/CustomButton";
 import CustomError from "../core/CustomError";
 import AddUpdateContainer from "../AddUpdateContainer";
@@ -58,6 +58,7 @@ export default function AddUpdateListPage({
     navigation,
 }: AddUpdateListPageNavigationProps): JSX.Element {
     const { listIndex, currentList, visibleFrom } = route.params;
+    const nameInput = useRef<TextInput>(null);
 
     const listsContextData = useContext(ListsContext);
     const {
@@ -197,6 +198,7 @@ export default function AddUpdateListPage({
                 defaultListType,
             );
             addUpdateListDispatch(new Replace(newState));
+            nameInput.current?.focus();
         } else {
             switch (visibleFrom) {
                 case "List": {
@@ -224,6 +226,7 @@ export default function AddUpdateListPage({
     return (
         <AddUpdateContainer>
             <CustomInput
+                ref={nameInput}
                 value={name}
                 onChangeText={setName}
                 placeholder="Enter the name of your list"

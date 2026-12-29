@@ -1,4 +1,5 @@
 import { screen, fireEvent, act } from "@testing-library/react-native";
+import { TextInput } from "react-native";
 
 import {
     assertListEqual,
@@ -107,9 +108,14 @@ describe("Add Update List Page", () => {
                 )
             );
 
+            const focus = jest.mocked(TextInput.prototype.focus).mockClear();
             await act(() =>
                 fireEvent.press(screen.getByTestId("add-update-list-next"))
             );
+            expect(focus).toHaveBeenCalledTimes(1);
+            expect(focus.mock.contexts[0]).toMatchObject({
+                props: { placeholder: "Enter the name of your list" },
+            });
         });
 
         it("creates list with default values using settings for list type", async () => {
@@ -272,9 +278,11 @@ describe("Add Update List Page", () => {
 
             await renderComponent(addUpdateListPageFactory(0, dispatch));
 
+            const focus = jest.mocked(TextInput.prototype.focus).mockClear();
             await act(() =>
                 fireEvent.press(screen.getByTestId("add-update-list-next"))
             );
+            expect(focus).not.toHaveBeenCalled();
         });
 
         it("changes list values", async () => {
