@@ -1,5 +1,5 @@
-import { useContext, useEffect, useReducer, useRef, useState } from "react";
-import { View } from "react-native";
+import { useContext, useEffect, useReducer, useRef } from "react";
+import { TextInput, View } from "react-native";
 import {
     AddUpdateItemPageNavigationProps,
     ItemParams,
@@ -55,6 +55,7 @@ export default function AddUpdateItemPage({
     navigation,
 }: AddUpdateItemPageNavigationProps): JSX.Element {
     const { listIndex, itemIndex, currentItem } = route.params;
+    const nameInput = useRef<TextInput>(null);
 
     const {
         data: { lists },
@@ -164,6 +165,7 @@ export default function AddUpdateItemPage({
                 defaultNewItemPosition,
             );
             addUpdateItemDispatch(new Replace(newState));
+            nameInput.current?.focus();
         } else {
             navigation.navigate("Items", { listIndex: listIndex });
         }
@@ -187,6 +189,7 @@ export default function AddUpdateItemPage({
     return (
         <AddUpdateContainer>
             <CustomInput
+                ref={nameInput}
                 testID="add-update-item-name"
                 value={name}
                 onChangeText={setName}

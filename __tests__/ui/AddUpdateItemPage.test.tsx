@@ -20,6 +20,7 @@
  *     17 | } from "react-native-draggable-flatlist";
  */
 import { screen, fireEvent, act } from "@testing-library/react-native";
+import { TextInput } from "react-native";
 
 import { Item, List } from "../../data/data";
 import {
@@ -71,6 +72,22 @@ describe("<AddUpdateItemPage />", () => {
     const itemsStateDispatch = jest.fn();
 
     describe("Adds item", () => {
+        it("focuses the name on Next after entering notes", async () => {
+            await renderComponent(
+                itemAddUpdateItemPageFactory(jest.fn(), itemsStateDispatch)
+            );
+            await setText(screen.getByTestId("add-update-item-name"), "Milk");
+            await setText(screen.getByTestId("add-update-item-notes"), "1 L");
+
+            const focus = jest.mocked(TextInput.prototype.focus).mockClear();
+            fireEvent.press(screen.getByTestId("add-update-item-next"));
+
+            expect(focus).toHaveBeenCalledTimes(1);
+            expect(focus.mock.contexts[0]).toMatchObject({
+                props: { testID: "add-update-item-name" },
+            });
+        });
+
         it("shows an error when the name is not provided", async () => {
             const dispatch = jest.fn();
 
@@ -345,10 +362,14 @@ describe("<AddUpdateItemPage />", () => {
                 itemAddUpdateItemPageFactory(dispatch, jest.fn(), 0)
             );
 
-            // Adding the item
+            const focus = jest.mocked(TextInput.prototype.focus).mockClear();
             await act(() =>
                 fireEvent.press(screen.getByTestId("add-update-item-next"))
             );
+            expect(focus).toHaveBeenCalledTimes(1);
+            expect(focus.mock.contexts[0]).toMatchObject({
+                props: { testID: "add-update-item-name" },
+            });
         });
     });
 });

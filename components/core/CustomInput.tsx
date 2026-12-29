@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { forwardRef, ForwardedRef } from "react";
 import { TextInput, StyleSheet, TextStyle, StyleProp } from "react-native";
 
 type CustomInputProps = {
@@ -11,7 +11,10 @@ type CustomInputProps = {
     multiline?: boolean;
 };
 
-export default function CustomInput(props: CustomInputProps): JSX.Element {
+function CustomInput(
+    props: CustomInputProps,
+    ref: ForwardedRef<TextInput>
+): JSX.Element {
     const {
         value,
         onChangeText,
@@ -24,6 +27,7 @@ export default function CustomInput(props: CustomInputProps): JSX.Element {
 
     return (
         <TextInput
+            ref={ref}
             multiline={multiline}
             value={value}
             onChangeText={onChangeText}
@@ -34,6 +38,8 @@ export default function CustomInput(props: CustomInputProps): JSX.Element {
         />
     );
 }
+
+export default forwardRef(CustomInput);
 
 export const styles = StyleSheet.create({
     input: {
